@@ -8,10 +8,10 @@ namespace EventManager.Services.Events;
 public interface IEventService
 {
     /// <summary>
-    /// Метод получения всех событий
+    /// Метод получения отфильтрованных событий
     /// </summary>
     /// <returns></returns>
-    List<Event> GetAllEvents();
+    List<Event> GetEvents(int page, int pageSize, string? title = null, DateTime? fromDate = null, DateTime? toDate = null);
 
     /// <summary>
     /// Получение события по id
