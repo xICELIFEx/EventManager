@@ -16,7 +16,10 @@ public class UpdateEventTests
         var endAt = new DateTime(2026, 12, 3);
         var eventDto = new EventRequestDto()
         {
-            Title = "UpdateEvent", Description = "Test Description", StartAt = startAt, EndAt = endAt,
+            Title = "UpdateEvent",
+            Description = "Test Description",
+            StartAt = startAt,
+            EndAt = endAt,
         };
 
         var updatedTitle = "UpdateEvent Updated";
@@ -25,7 +28,10 @@ public class UpdateEventTests
         var endAtUpdated = new DateTime(2028, 12, 3);
         var updatedEventDto = new EventRequestDto()
         {
-            Title = updatedTitle, Description = updatedDescription, StartAt = startAtUpdated, EndAt = endAtUpdated,
+            Title = updatedTitle,
+            Description = updatedDescription,
+            StartAt = startAtUpdated,
+            EndAt = endAtUpdated,
         };
         var updatedModel = new Event(updatedTitle, updatedDescription, startAtUpdated, endAtUpdated);
 
@@ -50,7 +56,10 @@ public class UpdateEventTests
         var endAt = new DateTime(2026, 12, 3);
         var eventDto = new EventRequestDto()
         {
-            Title = title, Description = description, StartAt = startAt, EndAt = endAt,
+            Title = title,
+            Description = description,
+            StartAt = startAt,
+            EndAt = endAt,
         };
         var eventModel = new Event(title, description, startAt, endAt);
 
@@ -60,7 +69,10 @@ public class UpdateEventTests
         var endAtUpdated = new DateTime(2028, 12, 3);
         var updatedEventDto = new EventRequestDto()
         {
-            Title = updatedTitle, Description = updatedDescription, StartAt = startAtUpdated, EndAt = endAtUpdated,
+            Title = updatedTitle,
+            Description = updatedDescription,
+            StartAt = startAtUpdated,
+            EndAt = endAtUpdated,
         };
 
         // Act

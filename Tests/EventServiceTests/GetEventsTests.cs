@@ -15,15 +15,24 @@ public class GetEventsTests
         var endAt = new DateTime(2026, 12, 3);
         var eventDto1 = new EventRequestDto()
         {
-            Title = "Test GetAllEvent 1", Description = "Test Description 1", StartAt = startAt, EndAt = endAt,
+            Title = "Test GetAllEvent 1",
+            Description = "Test Description 1",
+            StartAt = startAt,
+            EndAt = endAt,
         };
         var eventDto2 = new EventRequestDto()
         {
-            Title = "Test GetAllEvent 2", Description = "Test Description 2", StartAt = startAt, EndAt = endAt,
+            Title = "Test GetAllEvent 2",
+            Description = "Test Description 2",
+            StartAt = startAt,
+            EndAt = endAt,
         };
         var eventDto3 = new EventRequestDto()
         {
-            Title = "Test GetAllEvent 3", Description = "Test Description 3", StartAt = startAt, EndAt = endAt,
+            Title = "Test GetAllEvent 3",
+            Description = "Test Description 3",
+            StartAt = startAt,
+            EndAt = endAt,
         };
 
         // Act
@@ -52,7 +61,10 @@ public class GetEventsTests
         var endAt = new DateTime(2026, 12, 3);
         var eventDto = new EventRequestDto()
         {
-            Title = title, Description = description, StartAt = startAt, EndAt = endAt,
+            Title = title,
+            Description = description,
+            StartAt = startAt,
+            EndAt = endAt,
         };
 
         // Act
@@ -92,15 +104,24 @@ public class GetEventsTests
         var endAt = new DateTime(2026, 12, 3);
         var eventDto1 = new EventRequestDto()
         {
-            Title = "FilterByName First", Description = "Test Description 1", StartAt = startAt, EndAt = endAt,
+            Title = "FilterByName First",
+            Description = "Test Description 1",
+            StartAt = startAt,
+            EndAt = endAt,
         };
         var eventDto2 = new EventRequestDto()
         {
-            Title = "FilterByName Second 1", Description = "Test Description 2", StartAt = startAt, EndAt = endAt,
+            Title = "FilterByName Second 1",
+            Description = "Test Description 2",
+            StartAt = startAt,
+            EndAt = endAt,
         };
         var eventDto3 = new EventRequestDto()
         {
-            Title = "FilterByName Second 2", Description = "Test Description 3", StartAt = startAt, EndAt = endAt,
+            Title = "FilterByName Second 2",
+            Description = "Test Description 3",
+            StartAt = startAt,
+            EndAt = endAt,
         };
 
         // Act
@@ -130,15 +151,24 @@ public class GetEventsTests
 
         var eventDto1 = new EventRequestDto()
         {
-            Title = "FilterByStartDate 1", Description = "Test Description 1", StartAt = startAt1, EndAt = endAt1,
+            Title = "FilterByStartDate 1",
+            Description = "Test Description 1",
+            StartAt = startAt1,
+            EndAt = endAt1,
         };
         var eventDto2 = new EventRequestDto()
         {
-            Title = "FilterByStartDate 2", Description = "Test Description 2", StartAt = startAt1, EndAt = endAt2,
+            Title = "FilterByStartDate 2",
+            Description = "Test Description 2",
+            StartAt = startAt1,
+            EndAt = endAt2,
         };
         var eventDto3 = new EventRequestDto()
         {
-            Title = "FilterByStartDate 3", Description = "Test Description 3", StartAt = startAt2, EndAt = endAt2,
+            Title = "FilterByStartDate 3",
+            Description = "Test Description 3",
+            StartAt = startAt2,
+            EndAt = endAt2,
         };
 
         // Act
@@ -175,15 +205,24 @@ public class GetEventsTests
 
         var eventDto1 = new EventRequestDto()
         {
-            Title = "FilterByTitleAndDate 1", Description = "Test Description 1", StartAt = startAt1, EndAt = endAt1,
+            Title = "FilterByTitleAndDate 1",
+            Description = "Test Description 1",
+            StartAt = startAt1,
+            EndAt = endAt1,
         };
         var eventDto2 = new EventRequestDto()
         {
-            Title = "FilterByTitleAndDate 2", Description = "Test Description 2", StartAt = startAt2, EndAt = endAt2,
+            Title = "FilterByTitleAndDate 2",
+            Description = "Test Description 2",
+            StartAt = startAt2,
+            EndAt = endAt2,
         };
         var eventDto3 = new EventRequestDto()
         {
-            Title = "FilterByTitleAndDate 3", Description = "Test Description 3", StartAt = startAt2, EndAt = endAt2,
+            Title = "FilterByTitleAndDate 3",
+            Description = "Test Description 3",
+            StartAt = startAt2,
+            EndAt = endAt2,
         };
 
         // Act
@@ -209,43 +248,73 @@ public class GetEventsTests
 
         var eventDto1 = new EventRequestDto()
         {
-            Title = "Paging 1", Description = "Test Description 1", StartAt = startAt, EndAt = endAt,
+            Title = "Paging 1",
+            Description = "Test Description 1",
+            StartAt = startAt,
+            EndAt = endAt,
         };
         var eventDto2 = new EventRequestDto()
         {
-            Title = "Paging 2", Description = "Test Description 2", StartAt = startAt, EndAt = endAt,
+            Title = "Paging 2",
+            Description = "Test Description 2",
+            StartAt = startAt,
+            EndAt = endAt,
         };
         var eventDto3 = new EventRequestDto()
         {
-            Title = "Paging 3", Description = "Test Description 3", StartAt = startAt, EndAt = endAt,
+            Title = "Paging 3",
+            Description = "Test Description 3",
+            StartAt = startAt,
+            EndAt = endAt,
         };
         var eventDto4 = new EventRequestDto()
         {
-            Title = "Paging 4", Description = "Test Description 4", StartAt = startAt, EndAt = endAt,
+            Title = "Paging 4",
+            Description = "Test Description 4",
+            StartAt = startAt,
+            EndAt = endAt,
         };
         var eventDto5 = new EventRequestDto()
         {
-            Title = "Paging 5", Description = "Test Description 5", StartAt = startAt, EndAt = endAt,
+            Title = "Paging 5",
+            Description = "Test Description 5",
+            StartAt = startAt,
+            EndAt = endAt,
         };
         var eventDto6 = new EventRequestDto()
         {
-            Title = "Paging 6", Description = "Test Description 6", StartAt = startAt, EndAt = endAt,
+            Title = "Paging 6",
+            Description = "Test Description 6",
+            StartAt = startAt,
+            EndAt = endAt,
         };
         var eventDto7 = new EventRequestDto()
         {
-            Title = "Paging 7", Description = "Test Description 7", StartAt = startAt, EndAt = endAt,
+            Title = "Paging 7",
+            Description = "Test Description 7",
+            StartAt = startAt,
+            EndAt = endAt,
         };
         var eventDto8 = new EventRequestDto()
         {
-            Title = "Paging 8", Description = "Test Description 8", StartAt = startAt, EndAt = endAt,
+            Title = "Paging 8",
+            Description = "Test Description 8",
+            StartAt = startAt,
+            EndAt = endAt,
         };
         var eventDto9 = new EventRequestDto()
         {
-            Title = "Paging 9", Description = "Test Description 9", StartAt = startAt, EndAt = endAt,
+            Title = "Paging 9",
+            Description = "Test Description 9",
+            StartAt = startAt,
+            EndAt = endAt,
         };
         var eventDto10 = new EventRequestDto()
         {
-            Title = "Paging 10", Description = "Test Description 10", StartAt = startAt, EndAt = endAt,
+            Title = "Paging 10",
+            Description = "Test Description 10",
+            StartAt = startAt,
+            EndAt = endAt,
         };
 
         // Act

@@ -5,6 +5,6 @@ namespace Tests;
 
 public class StubEventStorage : IEventStorage
 {
-    private List<Event> _events = new ();
+    private List<Event> _events = new();
     public List<Event> Events => _events;
 }

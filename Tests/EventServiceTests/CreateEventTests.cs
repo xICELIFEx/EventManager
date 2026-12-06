@@ -17,7 +17,10 @@ public class CreateEventTests
         var endAt = new DateTime(2026, 12, 3);
         var eventDto = new EventRequestDto()
         {
-            Title = title, Description = description, StartAt = startAt, EndAt = endAt,
+            Title = title,
+            Description = description,
+            StartAt = startAt,
+            EndAt = endAt,
         };
         var eventModel = new Event(title, description, startAt, endAt);
 
@@ -41,7 +44,10 @@ public class CreateEventTests
         var endAt = new DateTime(2026, 12, 3);
         var eventDto = new EventRequestDto()
         {
-            Title = title, Description = description, StartAt = startAt, EndAt = endAt,
+            Title = title,
+            Description = description,
+            StartAt = startAt,
+            EndAt = endAt,
         };
 
         // Act

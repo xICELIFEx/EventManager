@@ -95,4 +95,9 @@ public class Event : IEquatable<Event>
                StartAt.Equals(other.StartAt) &&
                EndAt.Equals(other.EndAt);
     }
+
+    public override int GetHashCode()
+    {
+        throw new NotImplementedException();
+    }
 }
