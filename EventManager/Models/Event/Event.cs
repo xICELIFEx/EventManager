@@ -3,7 +3,7 @@ namespace EventManager.Models.Event;
 /// <summary>
 /// Модель описывающая событие
 /// </summary>
-public class Event
+public class Event : IEquatable<Event>
 {
     private static int _nextId = 1;
 
@@ -76,5 +76,23 @@ public class Event
             StartAt = StartAt,
             EndAt = EndAt,
         };
+    }
+
+    public static bool operator ==(Event? left, Event? right) =>
+        Equals(left, right);
+
+    public static bool operator !=(Event? left, Event? right) =>
+        !Equals(left, right);
+
+    public override bool Equals(object? obj) => Equals(obj as Event);
+
+    public bool Equals(Event? other)
+    {
+        if (other is null) return false;
+        if (ReferenceEquals(this, other)) return true;
+        return Title.Equals(other.Title) &&
+               Description.Equals(other.Description) &&
+               StartAt.Equals(other.StartAt) &&
+               EndAt.Equals(other.EndAt);
     }
 }

@@ -26,11 +26,11 @@ public class CreateEventTests
 
         // Assert
         Assert.NotNull(result);
-        Assert.Equal(result, eventModel, (expectedEvent, actualEvent) =>
-            actualEvent.Title.Equals(expectedEvent.Title) &&
-            actualEvent.Description.Equals(expectedEvent.Description) &&
-            actualEvent.StartAt.Equals(expectedEvent.StartAt) &&
-            actualEvent.EndAt.Equals(expectedEvent.EndAt));
+        Assert.Equal(result, eventModel);
+
+        // Cleanup
+        // TODO: Change test after remove static from service
+        service.DeleteEvent(result.Id);
     }
 
     [Fact]
@@ -54,5 +54,9 @@ public class CreateEventTests
 
         // Assert
         Assert.Null(result);
+
+        // Cleanup
+        // TODO: Change test after remove static from service
+        service.DeleteEvent(firstAdd.Id);
     }
 }
