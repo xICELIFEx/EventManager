@@ -17,6 +17,7 @@ builder.Services.AddSwaggerGen(options =>
 });
 
 builder.Services.AddScoped<IEventService, EventService>();
+builder.Services.AddScoped<IEventStorage, StaticEventStorage>();
 
 var app = builder.Build();
 

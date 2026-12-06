@@ -8,12 +8,17 @@ namespace EventManager.Services.Events;
 public class EventService : IEventService
 {
     // Static is temp solution for save data between requests without singleton service
-    private static List<Event> _events = new();
+    private IEventStorage _eventStorage;
+
+    public EventService(IEventStorage eventStorage)
+    {
+        _eventStorage = eventStorage;
+    }
 
     /// <inheritdoc />
     public List<Event> GetEvents(int page, int pageSize, string? title = null, DateTime? fromDate = null, DateTime? toDate = null)
     {
-        var filteredEvents = _events.Where(ev => true);
+        var filteredEvents = _eventStorage.Events.Where(ev => true);
         if (!string.IsNullOrWhiteSpace(title))
         {
             filteredEvents = filteredEvents.Where(ev => ev.Title.Contains(title));
@@ -52,7 +57,7 @@ public class EventService : IEventService
             {
                 eventModel = new Event(eventRequestDto.Title, eventRequestDto.Description, eventRequestDto.StartAt.Value,
                     eventRequestDto.EndAt.Value);
-                _events.Add(eventModel);
+                _eventStorage.Events.Add(eventModel);
                 return eventModel;
             }
         }
@@ -83,7 +88,7 @@ public class EventService : IEventService
         var eventModel = FindEventById(id);
         if (eventModel != null)
         {
-            _events.Remove(eventModel);
+            _eventStorage.Events.Remove(eventModel);
             return true;
         }
 
@@ -92,14 +97,14 @@ public class EventService : IEventService
 
     private Event? FindEventByFields(EventRequestDto eventRequestDto)
     {
-        return _events.FirstOrDefault(eventModel => eventModel.Title.Equals(eventRequestDto.Title) &&
-                                                    eventModel.Description.Equals(eventRequestDto.Description) &&
-                                                    eventModel.StartAt.Equals(eventRequestDto.StartAt) &&
-                                                    eventModel.EndAt.Equals(eventRequestDto.EndAt));
+        return _eventStorage.Events.FirstOrDefault(eventModel => eventModel.Title.Equals(eventRequestDto.Title) &&
+                                                                      eventModel.Description.Equals(eventRequestDto.Description) &&
+                                                                      eventModel.StartAt.Equals(eventRequestDto.StartAt) &&
+                                                                      eventModel.EndAt.Equals(eventRequestDto.EndAt));
     }
 
     private Event? FindEventById(int id)
     {
-        return _events.FirstOrDefault(eventModel => eventModel.Id.Equals(id));
+        return _eventStorage.Events.FirstOrDefault(eventModel => eventModel.Id.Equals(id));
     }
 }
