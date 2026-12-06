@@ -98,6 +98,6 @@ public class Event : IEquatable<Event>
 
     public override int GetHashCode()
     {
-        throw new NotImplementedException();
+        return base.GetHashCode();
     }
 }
