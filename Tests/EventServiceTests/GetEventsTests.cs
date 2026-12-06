@@ -9,7 +9,7 @@ public class GetEventsTests
     public void GetAllEvent_Succeeds()
     {
         // Arrange
-        var service = new EventService();
+        var service = new EventService(new StubEventStorage());
 
         var startAt = new DateTime(2026, 12, 2);
         var endAt = new DateTime(2026, 12, 3);
@@ -34,21 +34,17 @@ public class GetEventsTests
         var result = service.GetEvents(1, 10);
 
         // Assert
-        // TODO: Change test after remove static from service
         Assert.True(result != null && result.Count != 0, $"result is null or empty");
-
-        // Cleanup
-        // TODO: Change test after remove static from service
-        service.DeleteEvent(created1.Id);
-        service.DeleteEvent(created2.Id);
-        service.DeleteEvent(created3.Id);
+        Assert.Equal(result[0], created1);
+        Assert.Equal(result[1], created2);
+        Assert.Equal(result[2], created3);
     }
 
     [Fact]
     public void GetEventById_AddAndGet_EventsAreEquals()
     {
         // Arrange
-        var service = new EventService();
+        var service = new EventService(new StubEventStorage());
 
         var title = "Test GetEventById";
         var description = "Test Description";
@@ -70,19 +66,14 @@ public class GetEventsTests
         // Assert
         Assert.NotNull(created);
         Assert.NotNull(result);
-        Assert.Equal(result, created, (expectedEvent, actualEvent) => actualEvent == expectedEvent);
-
-        // Cleanup
-        // TODO: Change test after remove static from service
-        service.DeleteEvent(created.Id);
-        service.DeleteEvent(result.Id);
+        Assert.Equal(result, created);
     }
 
     [Fact]
     public void GetEventById_GetWithNonExistentId_EventsAreNotReturned()
     {
         // Arrange
-        var service = new EventService();
+        var service = new EventService(new StubEventStorage());
 
         // Act
         var result = service.GetEventById(-10);
@@ -95,7 +86,7 @@ public class GetEventsTests
     public void FilterByName_AddSomeEventFilter_ReturnOnlyFilteredEvents()
     {
         // Arrange
-        var service = new EventService();
+        var service = new EventService(new StubEventStorage());
 
         var startAt = new DateTime(2026, 12, 2);
         var endAt = new DateTime(2026, 12, 3);
@@ -120,21 +111,16 @@ public class GetEventsTests
         var result = service.GetEvents(1, 10, title: "Second");
 
         // Assert
-        // TODO: Change test after remove static from service
         Assert.True(result != null && result.Count == 2, $"result is null or empty");
-
-        // Cleanup
-        // TODO: Change test after remove static from service
-        service.DeleteEvent(created1.Id);
-        service.DeleteEvent(created2.Id);
-        service.DeleteEvent(created3.Id);
+        Assert.Equal(result[0], created2);
+        Assert.Equal(result[1], created3);
     }
 
     [Fact]
     public void FilterByDate_AddSomeEventFilter_ReturnOnlyFilteredEvents()
     {
         // Arrange
-        var service = new EventService();
+        var service = new EventService(new StubEventStorage());
 
         var startAt1 = new DateTime(2045, 10, 20);
         var endAt1 = new DateTime(2045, 10, 21);
@@ -165,23 +151,21 @@ public class GetEventsTests
         var resultFromTo = service.GetEvents(1, 10, fromDate: startAt1, toDate: endAt2);
 
         // Assert
-        // TODO: Change test after remove static from service
         Assert.True(resultFrom != null && resultFrom.Count == 2, $"resultFrom is null or empty");
+        Assert.Equal(resultFrom[0], created1);
+        Assert.Equal(resultFrom[1], created2);
         Assert.True(resultTo != null && resultTo.Count == 2, $"resultTo is null or empty");
+        Assert.Equal(resultTo[0], created2);
+        Assert.Equal(resultTo[1], created3);
         Assert.True(resultFromTo != null && resultFromTo.Count == 1, $"resultFromTo is null or empty");
-
-        // Cleanup
-        // TODO: Change test after remove static from service
-        service.DeleteEvent(created1.Id);
-        service.DeleteEvent(created2.Id);
-        service.DeleteEvent(created3.Id);
+        Assert.Equal(resultFromTo[0], created2);
     }
 
     [Fact]
     public void FilterByTitleAndDate_AddSomeEventFilter_ReturnOnlyFilteredEvents()
     {
         // Arrange
-        var service = new EventService();
+        var service = new EventService(new StubEventStorage());
 
         var startAt1 = new DateTime(2045, 10, 20);
         var endAt1 = new DateTime(2045, 10, 21);
@@ -210,21 +194,15 @@ public class GetEventsTests
         var result = service.GetEvents(1, 10, title: "ByTitleAndDate 3", fromDate: startAt2);
 
         // Assert
-        // TODO: Change test after remove static from service
         Assert.True(result != null && result.Count == 1, $"resultFrom is null or empty");
-
-        // Cleanup
-        // TODO: Change test after remove static from service
-        service.DeleteEvent(created1.Id);
-        service.DeleteEvent(created2.Id);
-        service.DeleteEvent(created3.Id);
+        Assert.Equal(result[0], created3);
     }
 
     [Fact]
     public void Paging_AddSomeEventGet_ReturnCorrectPages()
     {
         // Arrange
-        var service = new EventService();
+        var service = new EventService(new StubEventStorage());
 
         var startAt = new DateTime(2045, 10, 20);
         var endAt = new DateTime(2045, 10, 21);
@@ -285,33 +263,9 @@ public class GetEventsTests
         var result = service.GetEvents(3, 3);
 
         // Assert
-        // TODO: Change test after remove static from service
         Assert.True(result != null && result.Count == 3, $"result is null or empty");
         Assert.Equal(result[0], created7);
         Assert.Equal(result[1], created8);
         Assert.Equal(result[2], created9);
-
-        // Cleanup
-        // TODO: Change test after remove static from service
-        service.DeleteEvent(created1.Id);
-        service.DeleteEvent(created2.Id);
-        service.DeleteEvent(created3.Id);
-        service.DeleteEvent(created4.Id);
-        service.DeleteEvent(created5.Id);
-        service.DeleteEvent(created6.Id);
-        service.DeleteEvent(created7.Id);
-        service.DeleteEvent(created8.Id);
-        service.DeleteEvent(created9.Id);
-        service.DeleteEvent(created10.Id);
     }
-    //
-    // [Fact]
-    // public void Test1()
-    // {
-    // }
-    //
-    // [Fact]
-    // public void Test1()
-    // {
-    // }
 }

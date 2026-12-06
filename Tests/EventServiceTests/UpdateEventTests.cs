@@ -3,25 +3,6 @@ using EventManager.Services.Events;
 
 namespace Tests.EventServiceTests;
 
-// Напишите тесты для сервиса EventService, покрывающие:
-// Успешные сценарии:
-// ------ создание события;
-// ------ получение всех событий;
-// ------ получение события по ID;
-// ------ обновление существующего события;
-// удаление существующего события;
-// ------ фильтрация по названию;
-// ------ фильтрация по датам (startDate, endDate);
-// ------ пагинация событий;
-// ------ комбинированная фильтрация.
-//     Неуспешные сценарии:
-// ------ попытка получить событие с несуществующим ID;
-// попытка обновить событие с несуществующим ID;
-// ------ создание события с некорректными данными (если валидация в сервисе);
-// обновление события с некорректными датами (EndAt раньше StartAt).
-
-// Более краткий вариант: MethodName_Scenario_Outcome. Пример: Add_TwoNumbers_ReturnsSum.
-
 // обновление события с некорректными датами (EndAt раньше StartAt). - невозможно проверить так как валидация модели производится средствами .Net
 public class UpdateEventTests
 {
@@ -29,7 +10,7 @@ public class UpdateEventTests
     public void UpdateEvent_CreateAndUpdate_EventUpdated()
     {
         // Arrange
-        var service = new EventService();
+        var service = new EventService(new StubEventStorage());
 
         var startAt = new DateTime(2026, 12, 2);
         var endAt = new DateTime(2026, 12, 3);
@@ -54,19 +35,14 @@ public class UpdateEventTests
         var result = service.UpdateEvent(created.Id, updatedEventDto);
 
         // Assert
-        // TODO: Change test after remove static from service
         Assert.Equal(result, updatedModel);
-
-        // Cleanup
-        // TODO: Change test after remove static from service
-        service.DeleteEvent(created.Id);
     }
 
     [Fact]
-    public void UpdateEventWithIncorectId_CreateAndUpdate_EventNotUpdated()
+    public void UpdateEventWithIncorrectId_CreateAndUpdate_EventNotUpdated()
     {
         // Arrange
-        var service = new EventService();
+        var service = new EventService(new StubEventStorage());
 
         var title = "UpdateEvent";
         var description = "Test Description";
@@ -90,14 +66,10 @@ public class UpdateEventTests
         // Act
         var created = service.CreateEvent(eventDto);
 
-        var result = service.UpdateEvent(-10, updatedEventDto);
+        var updated = service.UpdateEvent(-10, updatedEventDto);
+        var result = service.GetEventById(created.Id);
 
         // Assert
-        // TODO: Change test after remove static from service
         Assert.Equal(result, eventModel);
-
-        // Cleanup
-        // TODO: Change test after remove static from service
-        service.DeleteEvent(created.Id);
     }
 }

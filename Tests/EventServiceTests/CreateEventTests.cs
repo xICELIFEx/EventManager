@@ -9,7 +9,7 @@ public class CreateEventTests
     public void CreateEvent_WithValidDto_Succeeds()
     {
         // Arrange
-        var service = new EventService();
+        var service = new EventService(new StubEventStorage());
 
         var title = "Test CreateEvent";
         var description = "Test Description";
@@ -27,17 +27,13 @@ public class CreateEventTests
         // Assert
         Assert.NotNull(result);
         Assert.Equal(result, eventModel);
-
-        // Cleanup
-        // TODO: Change test after remove static from service
-        service.DeleteEvent(result.Id);
     }
 
     [Fact]
     public void CreateEvent_WithDuplicateDto_NotCreated()
     {
         // Arrange
-        var service = new EventService();
+        var service = new EventService(new StubEventStorage());
 
         var title = "Test CreateEvent WithDuplicateDto";
         var description = "Test Description";
@@ -54,9 +50,5 @@ public class CreateEventTests
 
         // Assert
         Assert.Null(result);
-
-        // Cleanup
-        // TODO: Change test after remove static from service
-        service.DeleteEvent(firstAdd.Id);
     }
 }
