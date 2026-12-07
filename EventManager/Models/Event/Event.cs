@@ -78,14 +78,36 @@ public class Event : IEquatable<Event>
         };
     }
 
+    /// <summary>
+    /// Override equal operator
+    /// </summary>
+    /// <param name="left">event for check</param>
+    /// <param name="right">event for check</param>
+    /// <returns>Returns true if left and right are equal; otherwise, returns false.</returns>
     public static bool operator ==(Event? left, Event? right) =>
         Equals(left, right);
 
+    /// <summary>
+    /// Override notequal operator
+    /// </summary>
+    /// <param name="left">event for check</param>
+    /// <param name="right">event for check</param>
+    /// <returns>Returns true if left and right are not equal; otherwise, returns false.</returns>
     public static bool operator !=(Event? left, Event? right) =>
         !Equals(left, right);
 
+    /// <summary>
+    /// Compares the current instance with another event instance
+    /// </summary>
+    /// <param name="obj">Event for comparison</param>
+    /// <returns>Returns true if the current instance is equal to another instance; otherwise, false.</returns>
     public override bool Equals(object? obj) => Equals(obj as Event);
 
+    /// <summary>
+    /// Compares the current instance with another event instance
+    /// </summary>
+    /// <param name="other">Event for comparison</param>
+    /// <returns>Returns true if the current instance is equal to another instance; otherwise, false.</returns>
     public bool Equals(Event? other)
     {
         if (other is null) return false;
@@ -96,6 +118,10 @@ public class Event : IEquatable<Event>
                EndAt.Equals(other.EndAt);
     }
 
+    /// <summary>
+    /// Used to obtain the hash code of an event object
+    /// </summary>
+    /// <returns>Hash code of an object</returns>
     public override int GetHashCode()
     {
         return base.GetHashCode();

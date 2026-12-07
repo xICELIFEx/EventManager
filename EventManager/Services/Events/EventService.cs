@@ -10,6 +10,9 @@ public class EventService : IEventService
     // Static is temp solution for save data between requests without singleton service
     private IEventStorage _eventStorage;
 
+    /// <summary>
+    /// Provides functionality for managing events, including creating and updating event records.
+    /// </summary>
     public EventService(IEventStorage eventStorage)
     {
         _eventStorage = eventStorage;

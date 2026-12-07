@@ -3,12 +3,20 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace EventManager.Middlewares;
 
-//Get from exception handle lesson
+/// <summary>
+/// GlobalExceptionHandlingMiddleware is a middleware class that intercepts all unhandled exceptions.
+/// </summary>
+/// P.S. Get from exception handle lesson
 public class GlobalExceptionHandlingMiddleware
 {
     private readonly RequestDelegate _next;
     private readonly ILogger<GlobalExceptionHandlingMiddleware> _logger;
 
+    /// <summary>
+    /// Base constructor
+    /// </summary>
+    /// <param name="next">default param</param>
+    /// <param name="logger">logger</param>
     public GlobalExceptionHandlingMiddleware(
         RequestDelegate next,
         ILogger<GlobalExceptionHandlingMiddleware> logger)
@@ -17,6 +25,10 @@ public class GlobalExceptionHandlingMiddleware
         _logger = logger;
     }
 
+    /// <summary>
+    /// Wrap next with try catch block
+    /// </summary>
+    /// <param name="httpContext">context</param>
     public async Task InvokeAsync(HttpContext httpContext)
     {
         try

@@ -22,20 +22,6 @@ public class EventsController : ControllerBase
     }
 
     /// <summary>
-    /// Метод возвращает информацию обо всех хранящихся событиях
-    /// </summary>
-    /// <param name="page">Параметр page, номер страници (по умолчанию 1).</param>
-    /// <param name="pageSize">Параметр pageSize, колличество событий на страницу (по умолчанию 10).</param>
-    /// <response code="200">Возвращается JSON-структура <c><![CDATA[ApiResult<List<EventResponseDto>>]]></c> со списком событий
-    /// и HTTP статус-кодом <c>200 Ok</c> в случае успеха</response>
-    [HttpGet("{page?}/{pageSize?}")]
-    [ProducesResponseType<ApiResult<List<EventResponseDto>>>(statusCode: StatusCodes.Status200OK)]
-    public ActionResult<ApiResult<List<EventResponseDto>>> GetAllEvents(int page = 1, int pageSize = 10)
-    {
-        return Ok(new ApiResult<List<EventResponseDto>>() { Data = _eventService.GetEvents(page: page, pageSize: pageSize).Select(e => e.ToDto()).ToList() });
-    }
-
-    /// <summary>
     /// Метод возвращает информацию о событии по его id
     /// </summary>
     /// <param name="id">Параметр id, для получения информации о связанном событии</param>
@@ -67,12 +53,16 @@ public class EventsController : ControllerBase
     /// и HTTP статус-кодом <c>200 Ok</c> в случае успеха</response>
     /// <response code="404">Возвращается JSON-структура <c><![CDATA[ProblemDetails]]></c> с описанием возникшей при получении события проблемы
     /// и HTTP статус-кодом <c>404 NotFound</c> в случае не удачи</response>
-    [HttpGet("{title?}/{fromDate?}/{toDate?}/{page?}/{pageSize?}")]
+    [HttpGet]
     [ProducesResponseType<ApiResult<List<EventResponseDto>>>(statusCode: StatusCodes.Status200OK)]
     [ProducesResponseType<ProblemDetails>(statusCode: StatusCodes.Status404NotFound)]
-    public ActionResult<ApiResult<List<EventResponseDto>>> GetEventsBy(string? title, DateTime? fromDate, DateTime? toDate, int page = 1, int pageSize = 10)
+    public ActionResult<ApiResult<List<EventResponseDto>>> GetEventsBy(string? title = null, DateTime? fromDate = null, DateTime? toDate = null,
+        int page = 1, int pageSize = 10)
     {
-        var response = new ApiResult<List<EventResponseDto>>() { Data = _eventService.GetEvents(page, pageSize, title, fromDate, toDate).Select(e => e.ToDto()).ToList() };
+        var response = new ApiResult<List<EventResponseDto>>()
+        {
+            Data = _eventService.GetEvents(page, pageSize, title, fromDate, toDate).Select(e => e.ToDto()).ToList()
+        };
         if (response.Data != null && response.Data.Any())
             return Ok(response);
         else
@@ -82,7 +72,9 @@ public class EventsController : ControllerBase
             if (fromDate.HasValue) filters.Append($"fromDate: '{fromDate.Value:yyyy-MM-dd}', ");
             if (toDate.HasValue) filters.Append($"toDate: '{toDate.Value:yyyy-MM-dd}', ");
             var filtersStr = filters.ToString();
-            var detailStr = String.IsNullOrWhiteSpace(filtersStr) ? "Events with out filters not found." : $"Events with filters: [{filtersStr}] not found.";
+            var detailStr = String.IsNullOrWhiteSpace(filtersStr)
+                ? "Events with out filters not found."
+                : $"Events with filters: [{filtersStr}] not found.";
 
             return Problem(
                 title: "Events not found",
