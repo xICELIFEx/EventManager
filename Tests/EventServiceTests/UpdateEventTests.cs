@@ -38,10 +38,11 @@ public class UpdateEventTests
         // Act
         var created = service.CreateEvent(eventDto);
 
-        var result = service.UpdateEvent(created.Id, updatedEventDto);
+        Assert.NotNull(created);
+        Event? result = service.UpdateEvent(created.Id, updatedEventDto);
 
         // Assert
-        Assert.Equal(result, updatedModel);
+        Assert.Equal(result, updatedModel, (@event1, @event2) => event1 != null && event1.EqualsByFields(event2));
     }
 
     [Fact]
@@ -79,9 +80,10 @@ public class UpdateEventTests
         var created = service.CreateEvent(eventDto);
 
         var updated = service.UpdateEvent(-10, updatedEventDto);
-        var result = service.GetEventById(created.Id);
+        Assert.NotNull(created);
+        Event? result = service.GetEventById(created.Id);
 
         // Assert
-        Assert.Equal(result, eventModel);
+        Assert.Equal(result, eventModel, (@event1, @event2) => event1 != null && event1.EqualsByFields(event2));
     }
 }

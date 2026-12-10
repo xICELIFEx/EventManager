@@ -15,21 +15,14 @@ public class CreateEventTests
         var description = "Test Description";
         var startAt = new DateTime(2026, 12, 2);
         var endAt = new DateTime(2026, 12, 3);
-        var eventDto = new EventRequestDto()
-        {
-            Title = title,
-            Description = description,
-            StartAt = startAt,
-            EndAt = endAt,
-        };
         var eventModel = new Event(title, description, startAt, endAt);
 
         // Act
-        var result = service.CreateEvent(eventDto);
+        var result = EventsHelper.CreateEvent(service, title, description, startAt, endAt);
 
         // Assert
         Assert.NotNull(result);
-        Assert.Equal(result, eventModel);
+        Assert.Equal(result, eventModel, (@event1, @event2) => event1.EqualsByFields(event2));
     }
 
     [Fact]
@@ -42,17 +35,10 @@ public class CreateEventTests
         var description = "Test Description";
         var startAt = new DateTime(2026, 12, 2);
         var endAt = new DateTime(2026, 12, 3);
-        var eventDto = new EventRequestDto()
-        {
-            Title = title,
-            Description = description,
-            StartAt = startAt,
-            EndAt = endAt,
-        };
 
         // Act
-        var firstAdd = service.CreateEvent(eventDto);
-        var result = service.CreateEvent(eventDto);
+        var firstAdd = EventsHelper.CreateEvent(service, title, description, startAt, endAt);
+        var result = EventsHelper.CreateEvent(service, title, description, startAt, endAt);
 
         // Assert
         Assert.Null(result);

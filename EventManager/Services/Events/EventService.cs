@@ -19,27 +19,34 @@ public class EventService : IEventService
     }
 
     /// <inheritdoc />
-    public List<Event> GetEvents(int page, int pageSize, string? title = null, DateTime? fromDate = null, DateTime? toDate = null)
+    public EventsPage GetEvents(int page, int pageSize, string? title = null, DateTime? from = null, DateTime? to = null)
     {
         var filteredEvents = _eventStorage.Events.Where(ev => true);
         if (!string.IsNullOrWhiteSpace(title))
         {
-            filteredEvents = filteredEvents.Where(ev => ev.Title.Contains(title));
+            filteredEvents = filteredEvents.Where(ev => ev.Title.Contains(title, StringComparison.OrdinalIgnoreCase));
         }
 
-        if (fromDate != null)
+        if (from != null)
         {
-            filteredEvents = filteredEvents.Where(ev => ev.StartAt >= fromDate);
+            filteredEvents = filteredEvents.Where(ev => ev.StartAt >= from);
         }
 
-        if (toDate != null)
+        if (to != null)
         {
-            filteredEvents = filteredEvents.Where(ev => ev.EndAt <= toDate);
+            filteredEvents = filteredEvents.Where(ev => ev.EndAt <= to);
         }
 
+        var totalEvents = filteredEvents.Count();
         filteredEvents = filteredEvents.Skip((page - 1) * pageSize).Take(pageSize);
 
-        return filteredEvents.Select(eventModel => new Event(eventModel)).ToList();
+        return new EventsPage()
+        {
+            Events = filteredEvents.Select(eventModel => new Event(eventModel)).ToList(),
+            Total = totalEvents,
+            Page = page,
+            PageSize = pageSize,
+        };
     }
 
     /// <inheritdoc />

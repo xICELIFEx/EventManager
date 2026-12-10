@@ -11,7 +11,7 @@ public interface IEventService
     /// Метод получения отфильтрованных событий
     /// </summary>
     /// <returns></returns>
-    List<Event> GetEvents(int page, int pageSize, string? title = null, DateTime? fromDate = null, DateTime? toDate = null);
+    EventsPage GetEvents(int page, int pageSize, string? title = null, DateTime? from = null, DateTime? to = null);
 
     /// <summary>
     /// Получение события по id

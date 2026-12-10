@@ -79,36 +79,52 @@ public class Event : IEquatable<Event>
     }
 
     /// <summary>
-    /// Override equal operator
+    /// Переопределение оператора сравнения
     /// </summary>
-    /// <param name="left">event for check</param>
-    /// <param name="right">event for check</param>
-    /// <returns>Returns true if left and right are equal; otherwise, returns false.</returns>
+    /// <param name="left">событие для проверки</param>
+    /// <param name="right">событие для проверки</param>
+    /// <returns>Возвращает true, если left и right равны; в противном случае возвращает false.</returns>
     public static bool operator ==(Event? left, Event? right) =>
         Equals(left, right);
 
     /// <summary>
-    /// Override notequal operator
+    /// Переопределение оператора «не равно»
     /// </summary>
-    /// <param name="left">event for check</param>
-    /// <param name="right">event for check</param>
-    /// <returns>Returns true if left and right are not equal; otherwise, returns false.</returns>
+    /// <param name="left">событие для проверки</param>
+    /// <param name="right">событие для проверки</param>
+    /// <returns>Возвращает true, если left и right не равны; в противном случае возвращает false.</returns>
     public static bool operator !=(Event? left, Event? right) =>
         !Equals(left, right);
 
     /// <summary>
-    /// Compares the current instance with another event instance
+    /// Сравнивает текущий экземпляр с другим экземпляром события
     /// </summary>
-    /// <param name="obj">Event for comparison</param>
-    /// <returns>Returns true if the current instance is equal to another instance; otherwise, false.</returns>
+    /// <param name="obj">событие для проверки</param>
+    /// <returns>Возвращает значение true, если текущий экземпляр равен другому экземпляру; в противном случае — false.</returns>
     public override bool Equals(object? obj) => Equals(obj as Event);
 
     /// <summary>
-    /// Compares the current instance with another event instance
+    /// Сравнивает текущий экземпляр с другим экземпляром события
     /// </summary>
-    /// <param name="other">Event for comparison</param>
-    /// <returns>Returns true if the current instance is equal to another instance; otherwise, false.</returns>
+    /// <param name="other">событие для проверки</param>
+    /// <returns>Возвращает значение true, если текущий экземпляр равен другому экземпляру; в противном случае — false.</returns>
     public bool Equals(Event? other)
+    {
+        if (other is null) return false;
+        if (ReferenceEquals(this, other)) return true;
+        return Id.Equals(other.Id) &&
+               Title.Equals(other.Title) &&
+               Description.Equals(other.Description) &&
+               StartAt.Equals(other.StartAt) &&
+               EndAt.Equals(other.EndAt);
+    }
+
+    /// <summary>
+    /// Сравнивает текущий экземпляр с другим экземпляром события по значениям полей данных
+    /// </summary>
+    /// <param name="other">событие для проверки</param>
+    /// <returns>Возвращает значение true, если текущий экземпляр равен другому экземпляру; в противном случае — false.</returns>
+    public bool EqualsByFields(Event? other)
     {
         if (other is null) return false;
         if (ReferenceEquals(this, other)) return true;
