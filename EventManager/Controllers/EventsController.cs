@@ -1,3 +1,4 @@
+using System.ComponentModel.DataAnnotations;
 using EventManager.Models.Event;
 using EventManager.Response;
 using EventManager.Services.Events;
@@ -21,18 +22,6 @@ public class EventsController : ControllerBase
     }
 
     /// <summary>
-    /// Метод возвращает информацию обо всех хранящихся событиях
-    /// </summary>
-    /// <response code="200">Возвращается JSON-структура <c><![CDATA[ApiResult<List<EventResponseDto>>]]></c> со списком событий
-    /// и HTTP статус-кодом <c>200 Ok</c> в случае успеха</response>
-    [HttpGet]
-    [ProducesResponseType<ApiResult<List<EventResponseDto>>>(statusCode: StatusCodes.Status200OK)]
-    public ActionResult<ApiResult<List<EventResponseDto>>> GetAllEvents()
-    {
-        return Ok(new ApiResult<List<EventResponseDto>>() { Data = _eventService.GetAllEvents().Select(e => e.ToDto()).ToList() });
-    }
-
-    /// <summary>
     /// Метод возвращает информацию о событии по его id
     /// </summary>
     /// <param name="id">Параметр id, для получения информации о связанном событии</param>
@@ -50,6 +39,32 @@ public class EventsController : ControllerBase
             return Ok(response);
         else
             return Problem(title: "Event not found", detail: $"Event with id {id} not Found", statusCode: StatusCodes.Status404NotFound);
+    }
+
+    /// <summary>
+    /// Метод возвращает одну страницу информаций о событиях по набору фильтров
+    /// </summary>
+    /// <param name="title">Параметр title, для получения всех событий поля title которых содержит строку указанную в параметре.</param>
+    /// <param name="from">Параметр from, для получения всех событий начавшихся с даты from и позже.</param>
+    /// <param name="to">Параметр to, для получения всех событий начавшихся до даты to и раньше.</param>
+    /// <param name="page">Параметр page, номер страници (по умолчанию 1).</param>
+    /// <param name="pageSize">Параметр pageSize, колличество событий на страницу (по умолчанию 10).</param>
+    /// <response code="200">Возвращается JSON-структура <c><![CDATA[ApiResult<EventsPageResultDto>]]></c> с информацией о событии
+    /// и HTTP статус-кодом <c>200 Ok</c> в случае успеха</response>
+    /// <response code="404">Возвращается JSON-структура <c><![CDATA[ProblemDetails]]></c> с описанием возникшей при получении события проблемы
+    /// и HTTP статус-кодом <c>404 NotFound</c> в случае не удачи</response>
+    [HttpGet]
+    [ProducesResponseType<ApiResult<EventsPageResultDto>>(statusCode: StatusCodes.Status200OK)]
+    [ProducesResponseType<ProblemDetails>(statusCode: StatusCodes.Status404NotFound)]
+    public ActionResult<ApiResult<EventsPageResultDto>> GetEventsBy(string? title = null, DateTime? from = null, DateTime? to = null,
+        [Range(1, int.MaxValue, ErrorMessage = "Номер страницы должен быть больше 0")]
+        int page = 1,
+        [Range(1, 100, ErrorMessage = "Размер страницы должен быть от 1 до 100")]
+        int pageSize = 10)
+    {
+        var response = new ApiResult<EventsPageResultDto>() { Data = _eventService.GetEvents(page, pageSize, title, from, to).ToDto() };
+
+        return Ok(response);
     }
 
     /// <summary>
