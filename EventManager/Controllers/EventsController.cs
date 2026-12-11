@@ -42,11 +42,11 @@ public class EventsController : ControllerBase
     }
 
     /// <summary>
-    /// Метод возвращает информацию о событии по его id
+    /// Метод возвращает одну страницу информаций о событиях по набору фильтров
     /// </summary>
     /// <param name="title">Параметр title, для получения всех событий поля title которых содержит строку указанную в параметре.</param>
-    /// <param name="from">Параметр fromDate, для получения всех событий начавшихся с даты fromDate и позже.</param>
-    /// <param name="to">Параметр toDate, для получения всех событий начавшихся до даты fromDate и позже.</param>
+    /// <param name="from">Параметр from, для получения всех событий начавшихся с даты from и позже.</param>
+    /// <param name="to">Параметр to, для получения всех событий начавшихся до даты to и раньше.</param>
     /// <param name="page">Параметр page, номер страници (по умолчанию 1).</param>
     /// <param name="pageSize">Параметр pageSize, колличество событий на страницу (по умолчанию 10).</param>
     /// <response code="200">Возвращается JSON-структура <c><![CDATA[ApiResult<EventsPageResultDto>]]></c> с информацией о событии

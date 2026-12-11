@@ -85,5 +85,6 @@ public class UpdateEventTests
 
         // Assert
         Assert.Equal(result, eventModel, (@event1, @event2) => event1 != null && event1.EqualsByFields(event2));
+        Assert.Null(updated);
     }
 }

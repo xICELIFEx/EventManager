@@ -40,7 +40,7 @@ public class Event : IEquatable<Event>
     /// <param name="startAt">Начало события</param>
     /// <param name="endAt">Конец события</param>
     public Event(string title, string description, DateTime startAt, DateTime endAt)
-        : this(_nextId++, title, description, startAt, endAt)
+        : this(Interlocked.Increment(ref _nextId), title, description, startAt, endAt)
     {
     }
 

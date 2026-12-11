@@ -1,3 +1,4 @@
+using System.ComponentModel.DataAnnotations;
 using EventManager.Models.Event;
 using EventManager.Services.Events;
 
@@ -179,5 +180,30 @@ public class GetEventsTests
         Assert.Equal(result.Events[0], created[6]);
         Assert.Equal(result.Events[1], created[7]);
         Assert.Equal(result.Events[2], created[8]);
+    }
+
+    [Fact]
+    public void EndGreaterThenStart_AddSomeEventFilter_ReturnOnlyFilteredEvents()
+    {
+        // Arrange
+        var service = new EventService(new StubEventStorage());
+
+        var startAt = new DateTime(2026, 12, 2);
+        var endAt = new DateTime(2026, 12, 3);
+
+        var eventDto = new EventRequestDto()
+        {
+            Title = "EndGreaterThenStart",
+            Description = "Test Description 1",
+            StartAt = startAt,
+            EndAt = endAt,
+        };
+
+        // Act
+        var results = new List<ValidationResult>();
+        var result = Validator.TryValidateObject(eventDto, new ValidationContext(eventDto), results, true);
+
+        // Assert
+        Assert.True(result);
     }
 }

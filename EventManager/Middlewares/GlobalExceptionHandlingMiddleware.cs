@@ -55,24 +55,24 @@ public class GlobalExceptionHandlingMiddleware
             return;
         }
 
-        var statusCode = MapStatusCode(ex);
+        var statusData = MapStatusCode(ex);
 
-        httpContext.Response.StatusCode = statusCode;
+        httpContext.Response.StatusCode = statusData.Item1;
         httpContext.Response.ContentType = "application/json";
 
         var error = new ProblemDetails
         {
-            Status = statusCode,
-            Detail = ex.Message
+            Status = statusData.Item1,
+            Detail = statusData.Item2
         };
 
         await httpContext.Response.WriteAsJsonAsync(error);
     }
 
-    private static int MapStatusCode(Exception ex)
+    private static (int, string) MapStatusCode(Exception ex)
         => ex switch
         {
-            ValidationException ve => StatusCodes.Status400BadRequest,
-            _ => StatusCodes.Status500InternalServerError
+            ValidationException ve => (StatusCodes.Status400BadRequest, ex.Message),
+            _ => (StatusCodes.Status500InternalServerError, "Internal server error")
         };
 }
