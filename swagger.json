@@ -5,104 +5,6 @@
     "version": "1.0"
   },
   "paths": {
-    "/api/Events": {
-      "get": {
-        "tags": [
-          "Events"
-        ],
-        "summary": "Метод возвращает информацию обо всех хранящихся событиях",
-        "responses": {
-          "200": {
-            "description": "Возвращается JSON-структура `ApiResult<List<EventResponseDto>>` со списком событий\r\n            и HTTP статус-кодом `200 Ok` в случае успеха",
-            "content": {
-              "text/plain": {
-                "schema": {
-                  "$ref": "#/components/schemas/EventResponseDtoListApiResult"
-                }
-              },
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/EventResponseDtoListApiResult"
-                }
-              },
-              "text/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/EventResponseDtoListApiResult"
-                }
-              }
-            }
-          }
-        }
-      },
-      "post": {
-        "tags": [
-          "Events"
-        ],
-        "summary": "Метод создает новое событие",
-        "requestBody": {
-          "description": "Набор данных необходимых для создания нового события",
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/EventRequestDto"
-              }
-            },
-            "text/json": {
-              "schema": {
-                "$ref": "#/components/schemas/EventRequestDto"
-              }
-            },
-            "application/*+json": {
-              "schema": {
-                "$ref": "#/components/schemas/EventRequestDto"
-              }
-            }
-          }
-        },
-        "responses": {
-          "201": {
-            "description": "Возвращается JSON-структура `ApiResult<EventResponseDto>` с созданым событием\r\n            и HTTP статус-кодом `201 Created` в случае успеха",
-            "content": {
-              "text/plain": {
-                "schema": {
-                  "$ref": "#/components/schemas/EventResponseDtoApiResult"
-                }
-              },
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/EventResponseDtoApiResult"
-                }
-              },
-              "text/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/EventResponseDtoApiResult"
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "Возвращается JSON-структура `ProblemDetails` с описанием проблемы\r\n            и HTTP статус-кодом `400 BadRequest` в случае не удачи",
-            "content": {
-              "text/plain": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              },
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              },
-              "text/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
     "/api/Events/{id}": {
       "get": {
         "tags": [
@@ -203,21 +105,21 @@
         },
         "responses": {
           "200": {
-            "description": "Возвращается JSON-структура `ApiResult<bool>` с флагом обновлено событие или нет\r\n            и HTTP статус-кодом `200 Ok` в случае успеха",
+            "description": "Возвращается JSON-структура `ApiResult<EventResponseDto>` с обновленным событием\r\n            и HTTP статус-кодом `200 Ok` в случае успеха",
             "content": {
               "text/plain": {
                 "schema": {
-                  "$ref": "#/components/schemas/BooleanApiResult"
+                  "$ref": "#/components/schemas/EventResponseDtoApiResult"
                 }
               },
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/BooleanApiResult"
+                  "$ref": "#/components/schemas/EventResponseDtoApiResult"
                 }
               },
               "text/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/BooleanApiResult"
+                  "$ref": "#/components/schemas/EventResponseDtoApiResult"
                 }
               }
             }
@@ -304,22 +206,185 @@
           }
         }
       }
+    },
+    "/api/Events": {
+      "get": {
+        "tags": [
+          "Events"
+        ],
+        "summary": "Метод возвращает информацию о событии по его id",
+        "parameters": [
+          {
+            "name": "title",
+            "in": "query",
+            "description": "Параметр title, для получения всех событий поля title которых содержит строку указанную в параметре.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "fromDate",
+            "in": "query",
+            "description": "Параметр fromDate, для получения всех событий начавшихся с даты fromDate и позже.",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "toDate",
+            "in": "query",
+            "description": "Параметр toDate, для получения всех событий начавшихся до даты fromDate и позже.",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "description": "Параметр page, номер страници (по умолчанию 1).",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 1
+            }
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "description": "Параметр pageSize, колличество событий на страницу (по умолчанию 10).",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 10
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Возвращается JSON-структура `ApiResult<EventResponseDto>` с информацией о событии\r\n            и HTTP статус-кодом `200 Ok` в случае успеха",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/EventResponseDtoListApiResult"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EventResponseDtoListApiResult"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EventResponseDtoListApiResult"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Возвращается JSON-структура `ProblemDetails` с описанием возникшей при получении события проблемы\r\n            и HTTP статус-кодом `404 NotFound` в случае не удачи",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Events"
+        ],
+        "summary": "Метод создает новое событие",
+        "requestBody": {
+          "description": "Набор данных необходимых для создания нового события",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EventRequestDto"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EventRequestDto"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/EventRequestDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Возвращается JSON-структура `ApiResult<EventResponseDto>` с созданым событием\r\n            и HTTP статус-кодом `201 Created` в случае успеха",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/EventResponseDtoApiResult"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EventResponseDtoApiResult"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EventResponseDtoApiResult"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Возвращается JSON-структура `ProblemDetails` с описанием проблемы\r\n            и HTTP статус-кодом `409 Conflict` в случае не удачи"
+          }
+        }
+      }
     }
   },
   "components": {
     "schemas": {
       "BooleanApiResult": {
         "required": [
-          "data",
-          "message"
+          "data"
         ],
         "type": "object",
         "properties": {
-          "message": {
-            "type": "string",
-            "description": "Кастомное сообщение с дополнительной информацией\r\nЗдесь может быть информация об ошибке в случае неуспеха",
-            "nullable": true
-          },
           "data": {
             "type": "boolean",
             "description": "Результат работы запроса"
@@ -398,16 +463,10 @@
       },
       "EventResponseDtoApiResult": {
         "required": [
-          "data",
-          "message"
+          "data"
         ],
         "type": "object",
         "properties": {
-          "message": {
-            "type": "string",
-            "description": "Кастомное сообщение с дополнительной информацией\r\nЗдесь может быть информация об ошибке в случае неуспеха",
-            "nullable": true
-          },
           "data": {
             "$ref": "#/components/schemas/EventResponseDto"
           }
@@ -417,16 +476,10 @@
       },
       "EventResponseDtoListApiResult": {
         "required": [
-          "data",
-          "message"
+          "data"
         ],
         "type": "object",
         "properties": {
-          "message": {
-            "type": "string",
-            "description": "Кастомное сообщение с дополнительной информацией\r\nЗдесь может быть информация об ошибке в случае неуспеха",
-            "nullable": true
-          },
           "data": {
             "type": "array",
             "items": {

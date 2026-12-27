@@ -8,12 +8,45 @@ namespace EventManager.Services.Events;
 public class EventService : IEventService
 {
     // Static is temp solution for save data between requests without singleton service
-    private static List<Event> _events = new();
+    private IEventStorage _eventStorage;
+
+    /// <summary>
+    /// Provides functionality for managing events, including creating and updating event records.
+    /// </summary>
+    public EventService(IEventStorage eventStorage)
+    {
+        _eventStorage = eventStorage;
+    }
 
     /// <inheritdoc />
-    public List<Event> GetAllEvents()
+    public EventsPage GetEvents(int page, int pageSize, string? title = null, DateTime? from = null, DateTime? to = null)
     {
-        return _events.Select(eventModel => new Event(eventModel)).ToList();
+        var filteredEvents = _eventStorage.Events.Where(ev => true);
+        if (!string.IsNullOrWhiteSpace(title))
+        {
+            filteredEvents = filteredEvents.Where(ev => ev.Title.Contains(title, StringComparison.OrdinalIgnoreCase));
+        }
+
+        if (from != null)
+        {
+            filteredEvents = filteredEvents.Where(ev => ev.StartAt >= from);
+        }
+
+        if (to != null)
+        {
+            filteredEvents = filteredEvents.Where(ev => ev.EndAt <= to);
+        }
+
+        var totalEvents = filteredEvents.Count();
+        filteredEvents = filteredEvents.Skip((page - 1) * pageSize).Take(pageSize);
+
+        return new EventsPage()
+        {
+            Events = filteredEvents.Select(eventModel => new Event(eventModel)).ToList(),
+            Total = totalEvents,
+            Page = page,
+            PageSize = pageSize,
+        };
     }
 
     /// <inheritdoc />
@@ -34,7 +67,7 @@ public class EventService : IEventService
             {
                 eventModel = new Event(eventRequestDto.Title, eventRequestDto.Description, eventRequestDto.StartAt.Value,
                     eventRequestDto.EndAt.Value);
-                _events.Add(eventModel);
+                _eventStorage.Events.Add(eventModel);
                 return eventModel;
             }
         }
@@ -65,7 +98,7 @@ public class EventService : IEventService
         var eventModel = FindEventById(id);
         if (eventModel != null)
         {
-            _events.Remove(eventModel);
+            _eventStorage.Events.Remove(eventModel);
             return true;
         }
 
@@ -74,14 +107,14 @@ public class EventService : IEventService
 
     private Event? FindEventByFields(EventRequestDto eventRequestDto)
     {
-        return _events.FirstOrDefault(eventModel => eventModel.Title.Equals(eventRequestDto.Title) &&
-                                                    eventModel.Description.Equals(eventRequestDto.Description) &&
-                                                    eventModel.StartAt.Equals(eventRequestDto.StartAt) &&
-                                                    eventModel.EndAt.Equals(eventRequestDto.EndAt));
+        return _eventStorage.Events.FirstOrDefault(eventModel => eventModel.Title.Equals(eventRequestDto.Title) &&
+                                                                      eventModel.Description.Equals(eventRequestDto.Description) &&
+                                                                      eventModel.StartAt.Equals(eventRequestDto.StartAt) &&
+                                                                      eventModel.EndAt.Equals(eventRequestDto.EndAt));
     }
 
     private Event? FindEventById(int id)
     {
-        return _events.FirstOrDefault(eventModel => eventModel.Id.Equals(id));
+        return _eventStorage.Events.FirstOrDefault(eventModel => eventModel.Id.Equals(id));
     }
 }

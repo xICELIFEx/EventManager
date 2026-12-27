@@ -1,4 +1,5 @@
 using System.Reflection;
+using EventManager.Middlewares;
 using EventManager.Services.Events;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -16,8 +17,11 @@ builder.Services.AddSwaggerGen(options =>
 });
 
 builder.Services.AddScoped<IEventService, EventService>();
+builder.Services.AddScoped<IEventStorage, StaticEventStorage>();
 
 var app = builder.Build();
+
+app.UseMiddleware<GlobalExceptionHandlingMiddleware>();
 
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())

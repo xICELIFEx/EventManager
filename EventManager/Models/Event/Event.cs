@@ -3,7 +3,7 @@ namespace EventManager.Models.Event;
 /// <summary>
 /// Модель описывающая событие
 /// </summary>
-public class Event
+public class Event : IEquatable<Event>
 {
     private static int _nextId = 1;
 
@@ -40,7 +40,7 @@ public class Event
     /// <param name="startAt">Начало события</param>
     /// <param name="endAt">Конец события</param>
     public Event(string title, string description, DateTime startAt, DateTime endAt)
-        : this(_nextId++, title, description, startAt, endAt)
+        : this(Interlocked.Increment(ref _nextId), title, description, startAt, endAt)
     {
     }
 
@@ -76,5 +76,70 @@ public class Event
             StartAt = StartAt,
             EndAt = EndAt,
         };
+    }
+
+    /// <summary>
+    /// Переопределение оператора сравнения
+    /// </summary>
+    /// <param name="left">событие для проверки</param>
+    /// <param name="right">событие для проверки</param>
+    /// <returns>Возвращает true, если left и right равны; в противном случае возвращает false.</returns>
+    public static bool operator ==(Event? left, Event? right) =>
+        Equals(left, right);
+
+    /// <summary>
+    /// Переопределение оператора «не равно»
+    /// </summary>
+    /// <param name="left">событие для проверки</param>
+    /// <param name="right">событие для проверки</param>
+    /// <returns>Возвращает true, если left и right не равны; в противном случае возвращает false.</returns>
+    public static bool operator !=(Event? left, Event? right) =>
+        !Equals(left, right);
+
+    /// <summary>
+    /// Сравнивает текущий экземпляр с другим экземпляром события
+    /// </summary>
+    /// <param name="obj">событие для проверки</param>
+    /// <returns>Возвращает значение true, если текущий экземпляр равен другому экземпляру; в противном случае — false.</returns>
+    public override bool Equals(object? obj) => Equals(obj as Event);
+
+    /// <summary>
+    /// Сравнивает текущий экземпляр с другим экземпляром события
+    /// </summary>
+    /// <param name="other">событие для проверки</param>
+    /// <returns>Возвращает значение true, если текущий экземпляр равен другому экземпляру; в противном случае — false.</returns>
+    public bool Equals(Event? other)
+    {
+        if (other is null) return false;
+        if (ReferenceEquals(this, other)) return true;
+        return Id.Equals(other.Id) &&
+               Title.Equals(other.Title) &&
+               Description.Equals(other.Description) &&
+               StartAt.Equals(other.StartAt) &&
+               EndAt.Equals(other.EndAt);
+    }
+
+    /// <summary>
+    /// Сравнивает текущий экземпляр с другим экземпляром события по значениям полей данных
+    /// </summary>
+    /// <param name="other">событие для проверки</param>
+    /// <returns>Возвращает значение true, если текущий экземпляр равен другому экземпляру; в противном случае — false.</returns>
+    public bool EqualsByFields(Event? other)
+    {
+        if (other is null) return false;
+        if (ReferenceEquals(this, other)) return true;
+        return Title.Equals(other.Title) &&
+               Description.Equals(other.Description) &&
+               StartAt.Equals(other.StartAt) &&
+               EndAt.Equals(other.EndAt);
+    }
+
+    /// <summary>
+    /// Used to obtain the hash code of an event object
+    /// </summary>
+    /// <returns>Hash code of an object</returns>
+    public override int GetHashCode()
+    {
+        return base.GetHashCode();
     }
 }
